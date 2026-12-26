@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aanchal Sharma — Senior Software Engineer, Speaker &amp; Author</title>
+  <meta name="description" content="Aanchal Sharma — Senior Full-Stack &amp; Backend Engineer with 9+ years of experience architecting distributed, cloud, and high-scale products across Akto.io, JPMorgan Chase, and Reliance Jio. Grace Hopper Celebration speaker, published author, and AnitaB.org mentor." />
+
+  <!-- Google Fonts: Outfit (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070B14',
+            elevated: '#0F172A',
+            framebg: '#060A14',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #070B14;
+      color: #F8FAFC;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Glassmorphic sticky navigation */
+    .glass-nav {
+      background: rgba(7, 11, 20, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    /* Elevated executive card */
+    .exec-card {
+      background: #0F172A;
+      border: 1px solid rgba(30, 41, 59, 0.9);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .exec-card:hover {
+      border-color: rgba(99, 102, 241, 0.45);
+      box-shadow: 0 14px 36px -14px rgba(99, 102, 241, 0.24);
+    }
+
+    /* Graceful fallback when local images aren't loaded yet */
+    .photo-placeholder {
+      display: none;
+    }
+    img.is-missing {
+      display: none;
+    }
+    img.is-missing + .photo-placeholder {
+      display: flex;
+    }
+
+    /* Ambient radial glow in hero */
+    .hero-glow {
+      background: radial-gradient(55% 45% at 72% 32%, rgba(99, 102, 241, 0.22) 0%, rgba(20, 184, 166, 0.10) 48%, rgba(7, 11, 20, 0) 100%);
+    }
+
+    /* Custom dark scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="font-sans bg-obsidian text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
+
+  <!-- Hidden Multi-Folder Photo Loader Input -->
+  <input type="file" id="photoLoader" multiple accept="image/*" class="hidden" />
+
+  <!-- ==================== 1. STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <span class="w-2.5 h-2.5 rounded-full bg-teal-400 shadow-[0_0_12px_rgba(45,212,191,0.85)] group-hover:scale-125 transition-transform"></span>
+          <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">Aanchal Sharma</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#speaking" class="hover:text-white transition-colors">Speaking</a>
+          <a href="#community" class="hover:text-white transition-colors">Community</a>
+          <a href="#writing" class="hover:text-white transition-colors">Writing</a>
+          <a href="#mentorship" class="hover:text-white transition-colors">Mentorship</a>
+
+          <!-- Load Photos Preview Button (auto-hides on live site) -->
+          <button type="button" onclick="triggerPhotoLoader()" class="preview-only-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 border border-slate-700 text-xs font-semibold text-amber-300 hover:bg-white/10 hover:border-amber-400/50 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span id="navPhotoBtnText">Load My Photos</span>
+          </button>
+
+          <!-- Book a Call CTA -->
+          <a href="#book" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm transition-colors shadow-lg shadow-indigo-500/20">
+            Book a Call
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-slate-300 hover:bg-white/10 transition-colors">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-elevated border-t border-slate-800 px-4 pt-3 pb-5 space-y-1 shadow-2xl">
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/5 hover:text-white">About</a>
+      <a href="#speaking" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/5 hover:text-white">Speaking</a>
+      <a href="#community" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/5 hover:text-white">Community</a>
+      <a href="#writing" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/5 hover:text-white">Writing</a>
+      <a href="#mentorship" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/5 hover:text-white">Mentorship</a>
+      <button type="button" onclick="triggerPhotoLoader()" class="preview-only-btn w-full text-left px-3 py-2.5 rounded-xl text-base font-semibold text-amber-300 hover:bg-white/5">
+        Load My Photos (Preview)
+      </button>
+      <div class="pt-2">
+        <a href="#book" class="mobile-link block w-full text-center px-4 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold">
+          Book a Call
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <div class="pointer-events-none absolute inset-0 hero-glow"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-indigo-300 text-xs font-semibold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+            SENIOR SOFTWARE ENGINEER • INTERNATIONAL SPEAKER • MENTOR
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.1]">
+            Building Systems That Scale. <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-teal-300">Shaping Engineers Who Lead.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+            Senior Full-Stack &amp; Backend Engineer with 9+ years of experience architecting distributed, cloud, and high-scale products across <strong class="text-white font-semibold">Akto.io</strong>, <strong class="text-white font-semibold">JPMorgan Chase</strong>, and <strong class="text-white font-semibold">Reliance Jio</strong>. Grace Hopper Celebration speaker, published author, and AnitaB.org mentor.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a href="#book" onclick="switchBookingTab('speaking')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm sm:text-base transition-all shadow-lg shadow-indigo-500/25">
+              Invite Me to Speak
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#book" onclick="switchBookingTab('mentorship')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 border border-slate-700 text-white font-semibold text-sm sm:text-base hover:bg-white/10 hover:border-teal-400/50 transition-all">
+              <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              Book 1:1 Mentorship
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Portrait Card (Full Uncropped Frame) -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden bg-elevated border border-slate-800 shadow-2xl">
+            <div class="aspect-video w-full bg-framebg flex items-center justify-center p-2 relative">
+              <img
+                src="images/futureskillsconclave.jpeg"
+                data-img-base="futureskillsconclave"
+                alt="Aanchal Sharma delivering a keynote at Future Skills Conclave"
+                class="w-full h-full object-contain rounded-xl cursor-zoom-in"
+                onclick="openLightbox(this)"
+                onload="handleLiveSiteImageLoad(this)"
+                onerror="handleImageError(this)"
+              />
+              <div class="photo-placeholder w-full h-full flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950/80 to-slate-950 rounded-xl p-6 text-center">
+                <p class="font-display font-bold text-xl text-white">Aanchal Sharma</p>
+                <p class="text-xs text-slate-400 mt-1">Keynote Speaker Portrait</p>
+                <span class="mt-3 px-3 py-1 rounded-full bg-white/5 border border-slate-700 text-[11px] font-mono text-amber-300">futureskillsconclave (any format)</span>
+              </div>
+
+              <!-- Subtle Floating Credential Pill -->
+              <div class="absolute bottom-4 left-4 right-4 sm:right-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-obsidian/90 backdrop-blur-md border border-slate-700/80 shadow-xl pointer-events-none">
+                <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                <span class="text-xs font-semibold text-white truncate">Keynote Speaker • GHC '24 • HRAI 30 Under 30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Credibility Strip -->
+      <div class="mt-12 pt-8 border-t border-slate-800/80">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-slate-500 text-center mb-4">Experience, Stages &amp; Recognition</p>
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs sm:text-sm font-semibold text-slate-300">
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-slate-800">Akto.io</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-slate-800">JPMorgan Chase</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-slate-800">Reliance Jio</span>
+          <span class="px-3 py-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-indigo-300">Grace Hopper Celebration</span>
+          <span class="px-3 py-1.5 rounded-lg bg-teal-500/10 border border-teal-500/25 text-teal-300">AnitaB.org</span>
+          <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300">HRAI 30 Under 30</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-slate-800">The Times of India</span>
+        </div>
+      </div>
+
+      <!-- Impact Metrics Strip -->
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="exec-card rounded-2xl p-5">
+          <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">9+ Years</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Building Scalable Systems</p>
+        </div>
+        <div class="exec-card rounded-2xl p-5">
+          <p class="font-display text-2xl sm:text-3xl font-extrabold text-indigo-400">35+ Talks</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Tech conferences, colleges &amp; mentorship sessions</p>
+        </div>
+        <div class="exec-card rounded-2xl p-5">
+          <p class="font-display text-2xl sm:text-3xl font-extrabold text-teal-400">120K+ Hits</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">On Day 1 (Pandemic Web App)</p>
+        </div>
+        <div class="exec-card rounded-2xl p-5">
+          <p class="font-display text-2xl sm:text-3xl font-extrabold text-amber-400">30 Under 30</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">HRAI Awardee • 2024, 2025</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ABOUT & ENGINEERING JOURNEY ==================== -->
+  <section id="about" class="py-16 sm:py-20 bg-elevated/40 border-y border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-teal-400 mb-2">About &amp; Engineering Journey</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Architecting Production-Grade Systems</h2>
+        <p class="mt-3 text-slate-300 text-base">
+          Across telecom, global financial services, and cloud infrastructure, I specialize in taking ambiguous engineering challenges and shipping reliable, high-throughput backend and full-stack products.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Akto.io -->
+        <div class="exec-card rounded-2xl p-6 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-500 to-teal-400"></div>
+          <span class="text-xs font-semibold text-teal-400">Present</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1.5">Akto.io</h3>
+          <p class="text-sm font-medium text-indigo-300 mb-3">Senior Software Engineer</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Architecting scalable distributed systems, multi-region AWS deployments, enterprise platform capabilities, and real-time observability pipelines.
+          </p>
+        </div>
+
+        <!-- JPMorgan Chase -->
+        <div class="exec-card rounded-2xl p-6">
+          <span class="text-xs font-semibold text-slate-400">2021 – 2025</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1.5">JPMorgan Chase &amp; Co.</h3>
+          <p class="text-sm font-medium text-indigo-300 mb-3">Senior Software Engineer</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Built mission-critical Corporate &amp; Investment Bank applications, engineered Splunk observability dashboards, and represented JPMC as a GHC 2024 Speaker.
+          </p>
+        </div>
+
+        <!-- Reliance Jio -->
+        <div class="exec-card rounded-2xl p-6">
+          <span class="text-xs font-semibold text-slate-400">2017 – 2021</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1.5">Reliance Jio</h3>
+          <p class="text-sm font-medium text-indigo-300 mb-3">Backend &amp; Android Engineer</p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Engineered high-scale telecom connectors (WhatsApp &amp; JioCare), ML VideoBot pipelines, and core features for MyJio &amp; HelloJio voice assistant.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SPEAKING PORTFOLIO ==================== -->
+  <section id="speaking" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">Speaking Portfolio</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Featured Speaking Engagements</h2>
+          <p class="mt-3 text-slate-300 text-base">
+            Keynotes, international conferences, and technical deep-dives delivered to engineers, leaders, and students worldwide.
+          </p>
+        </div>
+        <a href="#book" onclick="switchBookingTab('speaking')" class="inline-flex items-center gap-2 text-sm font-semibold text-teal-400 hover:text-teal-300 transition-colors shrink-0">
+          Invite me to speak →
+        </a>
+      </div>
+
+      <!-- 3 Featured Talk Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 mb-16">
+        <!-- Featured 1: GHC 2024 -->
+        <article onclick="openModal('ghc-2024')" class="cursor-pointer group exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-64 bg-framebg flex items-center justify-center p-2 border-b border-slate-800/80">
+            <img src="images/ghc1.jpeg" data-img-base="ghc1" alt="Grace Hopper Celebration 2024" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Philadelphia, USA</span>
+              <span class="font-display font-bold text-lg text-white mt-1">GHC 2024</span>
+              <span class="mt-2 px-2.5 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">ghc1</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-xs font-semibold text-indigo-400 uppercase tracking-wider">Grace Hopper Celebration (GHC) 2024 • Philadelphia</span>
+            <h3 class="font-display text-xl font-bold text-white mt-2 group-hover:text-teal-300 transition-colors">
+              Crafting Winning Resumes &amp; Professional Identity to Land Your Dream Job
+            </h3>
+            <p class="text-sm text-slate-300 mt-3 leading-relaxed flex-grow">
+              Selected as a speaker at the world’s largest gathering of women technologists in Philadelphia, representing JPMorgan Chase.
+            </p>
+          </div>
+        </article>
+
+        <!-- Featured 2: Future Skills Conclave 2025 -->
+        <article onclick="openModal('future-skills-2025')" class="cursor-pointer group exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-64 bg-framebg flex items-center justify-center p-2 border-b border-slate-800/80">
+            <img src="images/pixel5.jpeg" data-img-base="pixel5" alt="Future Skills Conclave 2025" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="text-xs font-bold text-teal-400 uppercase tracking-wider">Rotaract Club TCET</span>
+              <span class="font-display font-bold text-lg text-white mt-1">Future Skills Conclave 2025</span>
+              <span class="mt-2 px-2.5 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">pixel5</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-xs font-semibold text-indigo-400 uppercase tracking-wider">Future Skills Conclave 2025 • Rotaract Club TCET</span>
+            <h3 class="font-display text-xl font-bold text-white mt-2 group-hover:text-teal-300 transition-colors">
+              AI: Engineering Solutions for the Real World
+            </h3>
+            <p class="text-sm text-slate-300 mt-3 leading-relaxed flex-grow">
+              Delivered the keynote on building practical AI-powered products and joined the panel on <em>"The 21st Century Indian Professional"</em>.
+            </p>
+          </div>
+        </article>
+
+        <!-- Featured 3: Mumbai Women Coders @ Microsoft India -->
+        <article onclick="openModal('mwc-2023')" class="cursor-pointer group exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-64 bg-framebg flex items-center justify-center p-2 border-b border-slate-800/80">
+            <img src="images/mwc2.jpeg" data-img-base="mwc2" alt="Mumbai Women Coders Meetup at Microsoft India" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Microsoft India</span>
+              <span class="font-display font-bold text-lg text-white mt-1">Mumbai Women Coders</span>
+              <span class="mt-2 px-2.5 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">mwc2</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-xs font-semibold text-indigo-400 uppercase tracking-wider">Mumbai Women Coders @ Microsoft India</span>
+            <h3 class="font-display text-xl font-bold text-white mt-2 group-hover:text-teal-300 transition-colors">
+              Developing &amp; Maintaining Scalable Applications
+            </h3>
+            <p class="text-sm text-slate-300 mt-3 leading-relaxed flex-grow">
+              Conducted with Women Techmakers &amp; Women Who Code—covering horizontal scaling, containers, and resilient backend design.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Speaking Topics Strip -->
+      <div class="mb-16">
+        <div class="mb-6">
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Speaking Topics for Your Next Event</h3>
+          <p class="text-sm text-slate-400 mt-1">Available for keynotes, technical panels, engineering workshops, and university talks.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="exec-card rounded-2xl p-5">
+            <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">AI &amp; Architecture</span>
+            <h4 class="font-display font-bold text-white text-base mt-1.5">Scalable Systems, AI &amp; Agentic Architecture</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Designing resilient backend APIs, AI agent workflows, MCP integrations, and production guardrails.</p>
+          </div>
+          <div class="exec-card rounded-2xl p-5">
+            <span class="text-xs font-bold text-teal-400 uppercase tracking-wider">Systems</span>
+            <h4 class="font-display font-bold text-white text-base mt-1.5">Distributed Systems &amp; Observability</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">AWS, Kafka, Redis, Splunk, and intent-based logging in production.</p>
+          </div>
+          <div class="exec-card rounded-2xl p-5">
+            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Careers</span>
+            <h4 class="font-display font-bold text-white text-base mt-1.5">Engineering Career Growth &amp; GHC Prep</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Standing out as an engineer, crafting resumes, and landing global stages.</p>
+          </div>
+          <div class="exec-card rounded-2xl p-5">
+            <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Leadership</span>
+            <h4 class="font-display font-bold text-white text-base mt-1.5">Women in Tech &amp; Community Leadership</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Building inclusive tech ecosystems, mentorship, and technical advocacy.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Past Talks & Workshops Grid -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+          <div>
+            <h3 class="font-display text-2xl font-bold text-white">Past Talks &amp; Workshops</h3>
+            <p class="text-xs text-slate-400 mt-1">Click any card to view full details and the complete uncropped photo.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-500 text-white transition-colors">All (11)</button>
+            <button data-filter="conferences" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition-colors">Conferences &amp; Panels</button>
+            <button data-filter="workshops" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition-colors">Workshops</button>
+            <button data-filter="communities" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition-colors">Communities</button>
+          </div>
+        </div>
+
+        <div id="archiveGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4B. COMMUNITY & STAGE MOMENTS ==================== -->
+  <section id="community" class="py-16 sm:py-24 bg-obsidian border-t border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-teal-400 mb-2">Community &amp; Stage Moments</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">On Stage &amp; With the Community</h2>
+        <p class="mt-3 text-slate-300 text-base">
+          Moments with global technologists, engineering leaders, students, and co-speakers across conferences and workshops. Click any photo to expand.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. AnitaB.org — GHC 2024 -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/ghc4.jpeg" data-img-base="ghc4" alt="Aanchal Sharma under the AnitaB.org banner at GHC 2024" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">AnitaB.org — GHC 2024</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">ghc4</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">AnitaB.org • Philadelphia, USA</span>
+            <h3 class="font-display text-base font-bold text-white mt-1">Grace Hopper Celebration 2024</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">At the AnitaB.org pavilion during Grace Hopper Celebration 2024 in Philadelphia.</p>
+          </div>
+        </article>
+
+        <!-- 2. GHC 2024 Stage -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/ghc3.jpeg" data-img-base="ghc3" alt="GHC 2024 Stage — Philadelphia, USA" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">GHC 2024 Stage</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">ghc3</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Philadelphia, USA</span>
+            <h3 class="font-display text-base font-bold text-white mt-1">GHC 2024 Stage</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">With fellow technologists on the Grace Hopper Celebration stage.</p>
+          </div>
+        </article>
+
+        <!-- 3. JPMorgan Chase Delegation at GHC 2024 -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/ghc_jpmc.jpeg" data-img-base="ghc_jpmc" alt="JPMorgan Chase Delegation at GHC 2024" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">JPMC Delegation @ GHC</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">ghc_jpmc</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">JPMorgan Chase • GHC 2024</span>
+            <h3 class="font-display text-base font-bold text-white mt-1">JPMorgan Chase Delegation at GHC 2024</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Representing JPMC alongside global engineering leaders in Philadelphia.</p>
+          </div>
+        </article>
+
+        <!-- 4. DJ Sanghvi AI & Computer Vision Workshop -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/djsanghvi3.jpeg" data-img-base="djsanghvi3" alt="AI & Computer Vision 4-Day Workshop at DJ Sanghvi" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">DJ Sanghvi Workshop</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">djsanghvi3</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">DJ Sanghvi College of Engineering</span>
+            <h3 class="font-display text-base font-bold text-white mt-1">AI &amp; Computer Vision 4-Day Workshop</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">With students and faculty after completing the hands-on AI workshop.</p>
+          </div>
+        </article>
+
+        <!-- 5. Tech Learning Week 2019 — Jio -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/author2.jpeg" data-img-base="author2" alt="Tech Learning Week 2019 — Jio" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">Tech Learning Week — Jio</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">author2</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Reliance Jio • Fireside Chat</span>
+            <h3 class="font-display text-base font-bold text-white mt-1">Tech Learning Week 2019 — Jio</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Full house at the "When Authors Speak" fireside chat session.</p>
+          </div>
+        </article>
+
+        <!-- 6. Speaker Felicitation — When Authors Speak -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/authors3.jpeg" data-img-base="authors3" alt="Speaker Felicitation — When Authors Speak" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">Speaker Felicitation</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">authors3</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Jio Tech Learning Week</span>
+            <h3 class="font-display text-base font-bold text-white mt-1">Speaker Felicitation — When Authors Speak</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Honored alongside co-panelists for sharing authorship and engineering journeys.</p>
+          </div>
+        </article>
+
+        <!-- 7. GIDS 2024 — IISc Bengaluru -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/gids.jpeg" data-img-base="gids" alt="GIDS 2024 — IISc Bengaluru" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">GIDS 2024 — IISc Bengaluru</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">gids</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">IISc Bengaluru • 2024</span>
+            <h3 class="font-display text-base font-bold text-white mt-1">GIDS 2024 — IISc Bengaluru</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">With fellow engineers at the Great International Developer Summit.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. WRITING, PUBLICATIONS & PRESS ==================== -->
+  <section id="writing" class="py-16 sm:py-24 bg-elevated/40 border-y border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">Writing, Publications &amp; Press</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Published Author, Technical Writer &amp; Poet</h2>
+          <p class="mt-3 text-slate-300 text-base">
+            From authoring a Computer Engineering textbook and technical blogs to having original poetry published in national newspapers.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="https://medium.com/@aanchal10" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/5 border border-slate-700 text-xs font-semibold text-slate-200 hover:border-indigo-400 hover:text-white transition-colors">Medium ↗</a>
+          <a href="https://linktr.ee/aanchalogy" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-indigo-500/15 border border-indigo-400/40 text-xs font-semibold text-indigo-300 hover:bg-indigo-500/25 hover:text-white transition-colors">Linktree ↗</a>
+        </div>
+      </div>
+
+      <!-- Highlight Banner: Technical E-Book & Community Tech Project -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div class="exec-card rounded-2xl p-6 border-l-4 border-l-indigo-500">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Published Technical E-Book</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1.5">Structured &amp; Object-Oriented Analysis and Design (SOOAD)</h3>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+            Authored a comprehensive Computer Engineering e-book for TE Sem 5 students—breaking down software architecture, UML modeling, and object-oriented design patterns.
+          </p>
+        </div>
+
+        <div class="exec-card rounded-2xl p-6 border-l-4 border-l-teal-400">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Community Tech Project • 120K+ Hits on Day 1</span>
+          <h3 class="font-display text-xl font-bold text-white mt-1.5">COVID-19 Tracking Web App (aneyeoncovid19.live)</h3>
+          <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+            Built in Spring Boot and deployed on AWS EC2 with real-time Indian &amp; global statistics, downloadable charts, and verified relief resources—crossing 1,20,000+ hits on Day 1.
+          </p>
+        </div>
+      </div>
+
+      <!-- 6 Visual Press & Writing Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. The Times of India -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-56 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/news4.jpeg" data-img-base="news4" alt="The Times of India Times Techies Feature" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">The Times of India</span>
+              <span class="text-xs text-amber-400 mt-1">Times Techies • Mar 2023</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">news4</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">National Press • March 2023</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1.5">The Times of India — Times Techies</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Original poem <em>"A tribute to women in tech"</em> featured in the International Women's Day print edition.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. HRAI Magazine -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-56 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/aanchal1.jpeg" data-img-base="aanchal1" alt="HRAI Magazine 30 Under 30 Awards 2025" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">HRAI Magazine</span>
+              <span class="text-xs text-amber-400 mt-1">30 Under 30 Awards 2025</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">aanchal1</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Magazine Interview • 2025</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1.5">HRAI Magazine — 30 Under 30 Awards 2025</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Full-page interview highlighting engineering leadership, continuous upskilling, and community building.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. WiT India Blogathon -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-56 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/blogathon.jpeg" data-img-base="blogathon" alt="WiT India Blogathon Top 21 Winner" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">WiT India Blogathon</span>
+              <span class="text-xs text-amber-400 mt-1">Top 21 Winner</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">blogathon</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Writing Award</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1.5">WiT India Blogathon — Top 21</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Awarded Certificate of Excellence among the Top 21 winners in WiT India's largest women-only blogathon.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4. Technical Content Writing -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-56 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/nerdfortech.jpeg" data-img-base="nerdfortech" alt="Nerd For Tech and GirlScript Foundation Technical Writer" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">Technical Content Writing</span>
+              <span class="text-xs text-indigo-300 mt-1">Nerd For Tech &amp; GirlScript</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">nerdfortech</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Tech Publications</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1.5">Nerd For Tech &amp; GirlScript Foundation</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Lead Technical Content Writer at GirlScript Foundation and published technical author at Nerd For Tech (Medium).
+            </p>
+          </div>
+        </article>
+
+        <!-- 5. Fayz Feature -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-56 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/fayz.jpeg" data-img-base="fayz" alt="Fayz Feature Story" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">Fayz Feature</span>
+              <span class="text-xs text-teal-400 mt-1">Personal Journey Story</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">fayz</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Featured Story</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1.5">Fayz — Listen to Your Inner Self</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Published personal journey story <em>"Listen to your inner self, it starts from there"</em> inspiring budding engineers.
+            </p>
+          </div>
+        </article>
+
+        <!-- 6. WoW@Reliance Magazine -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-56 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/1593448794399.jpeg" data-img-base="1593448794399" alt="WoW at Reliance Magazine" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">WoW@Reliance Magazine</span>
+              <span class="text-xs text-indigo-300 mt-1">Featured Essay</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">1593448794399</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Corporate Magazine</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1.5">WoW@Reliance Magazine</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Published Environment Day feature article <em>"Water; you are worth it!"</em> in World of Women @ Reliance.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. MENTORSHIP & BOOKING SECTION ==================== -->
+  <section id="mentorship" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-teal-400 mb-2">Mentorship &amp; Community Impact</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Empowering the Next Generation of Technologists</h2>
+        <p class="mt-3 text-slate-300 text-base">
+          Committed to fostering inclusive tech communities through 1:1 career mentorship, resume reviews, and hands-on engineering guidance.
+        </p>
+      </div>
+
+      <!-- Four Visual Mentorship Cards (AnitaB.org FIRST & Most Prominent) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+        <!-- 1. AnitaB.org India Mentorship Program 2026 -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col border-teal-500/40 shadow-lg shadow-teal-500/10">
+          <div class="h-60 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/1798204950974.jpeg" data-img-base="1798204950974" alt="AnitaB.org India Mentorship Program 2026 Mentor Certificate" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">AnitaB.org India Mentor '26</span>
+              <span class="text-xs text-teal-400 mt-1">Official Mentor Certificate</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">1798204950974</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Official Mentor • 2026</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1.5">AnitaB.org India Mentorship Program 2026</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Mentored aspiring &amp; early-career technologists across technical foundations, industry readiness, and career growth.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. GenerationTech 2024 -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/socialgood1.jpeg" data-img-base="socialgood1" alt="GenerationTech 2024 Tech for Social Good" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">GenerationTech 2024</span>
+              <span class="text-xs text-amber-400 mt-1">Tech for Social Good • Mumbai</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">socialgood1</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Tech for Social Good • 2024</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1.5">GenerationTech 2024 @ JPMorgan Chase</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Mentored Agastya Foundation students in Mumbai to design technology solutions for water scarcity, education, and community impact.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. Women Who Code Mumbai -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/resumereview2.jpeg" data-img-base="resumereview2" alt="Women Who Code Mumbai Resume Review" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">Women Who Code Mumbai</span>
+              <span class="text-xs text-teal-400 mt-1">Resume Review &amp; DSA Mentor</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">resumereview2</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Community Mentorship</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1.5">Women Who Code Mumbai — Resume Review &amp; DSA</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Guided students and engineers on concise, value-driven resumes, algorithms, and preparing for technical interviews.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4. Expertrons & Subpro Consultant Panel -->
+        <article class="exec-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="h-60 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+            <img src="images/subpro.jpeg" data-img-base="subpro" alt="Expertrons and Subpro Consultant Panel Mentor" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+            <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+              <span class="font-display font-bold text-base text-white">Expertrons &amp; Subpro Panel</span>
+              <span class="text-xs text-amber-400 mt-1">4+ Years Career Mentorship</span>
+              <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">subpro</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">4+ Years Mentorship</span>
+            <h3 class="font-display text-lg font-bold text-white mt-1.5">Expertrons &amp; Subpro Consultant Panel</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              4+ years mentoring aspiring engineers on career transitions, backend engineering roadmaps, and interview strategy.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Dual-Tab Booking Card -->
+      <div id="book" class="exec-card rounded-3xl p-6 sm:p-10 shadow-2xl scroll-mt-24">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Book a Mentorship Call or Invite Me to Speak</h3>
+          <p class="text-sm text-slate-400 mt-2">Schedule a 1:1 Google Calendar mentorship session or send a speaking inquiry below.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="max-w-xl mx-auto flex p-1 rounded-xl bg-obsidian border border-slate-800 mb-8">
+          <button id="tabMentorship" type="button" onclick="switchBookingTab('mentorship')" class="flex-1 py-2.5 px-4 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-500 text-white transition-all">
+            1:1 Mentorship (Google Calendar)
+          </button>
+          <button id="tabSpeaking" type="button" onclick="switchBookingTab('speaking')" class="flex-1 py-2.5 px-4 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all">
+            Invite to Speak
+          </button>
+        </div>
+
+        <!-- Tab 1: Google Calendar Mentorship -->
+        <div id="panelMentorship" class="max-w-3xl mx-auto">
+          <!-- Quick Mentorship Focus Summary -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            <div class="p-3.5 rounded-xl bg-obsidian/90 border border-slate-800">
+              <p class="text-xs font-bold text-teal-300">Resume &amp; Speaker Prep</p>
+              <p class="text-[11px] text-slate-400 mt-1">Resume reviews, CFP writing &amp; speaker prep.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-obsidian/90 border border-slate-800">
+              <p class="text-xs font-bold text-amber-300">Career Transitions</p>
+              <p class="text-[11px] text-slate-400 mt-1">Switching domains &amp; interview strategy.</p>
+            </div>
+          </div>
+
+          <!-- Google Calendar Appointment Scheduling begin -->
+          <div class="rounded-2xl overflow-hidden bg-white border border-slate-700/80 shadow-xl">
+            <iframe
+              src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ13f1qL8JAqzlXiUyj8Zo530-VonSoK6Ye1RTV-P39UBlGFTtyD1CUInwR5a56jGiKOw3NYmOpk?gv=true"
+              style="border: 0"
+              width="100%"
+              height="600"
+              frameborder="0"
+              title="Book a 1:1 Mentorship Session with Aanchal Sharma"
+              loading="lazy">
+            </iframe>
+          </div>
+          <!-- end Google Calendar Appointment Scheduling -->
+        </div>
+
+        <!-- Tab 2: Invite to Speak Form -->
+        <form id="speakingForm" class="hidden max-w-2xl mx-auto space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="orgName" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name *</label>
+              <input id="orgName" type="text" required placeholder="e.g., Priya Nair" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+            </div>
+            <div>
+              <label for="eventOrg" class="block text-xs font-semibold text-slate-300 mb-1.5">Organization / Event *</label>
+              <input id="eventOrg" type="text" required placeholder="e.g., DevConf India / IEEE" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="eventDate" class="block text-xs font-semibold text-slate-300 mb-1.5">Event Date</label>
+              <input id="eventDate" type="text" placeholder="e.g., March 2027" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+            </div>
+            <div>
+              <label for="eventTopic" class="block text-xs font-semibold text-slate-300 mb-1.5">Topic / Format</label>
+              <input id="eventTopic" type="text" placeholder="e.g., Keynote / Panel / Workshop" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+            </div>
+          </div>
+
+          <div>
+            <label for="eventMessage" class="block text-xs font-semibold text-slate-300 mb-1.5">Topic &amp; Event Details</label>
+            <textarea id="eventMessage" rows="3" placeholder="Tell me about your event, audience, and location/virtual format..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-semibold transition-colors shadow-lg shadow-indigo-500/20">
+              Send Speaking Invitation →
+            </button>
+            <button type="button" onclick="copySpeakingBrief()" class="px-5 py-3 rounded-xl bg-white/5 border border-slate-700 hover:bg-white/10 text-slate-200 text-sm font-semibold transition-colors">
+              Copy Brief
+            </button>
+          </div>
+          <p id="copyFeedback" class="hidden text-xs text-teal-400 font-medium text-center">Speaking brief copied to clipboard!</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-obsidian border-t border-slate-800/80 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-display font-bold text-white text-base">Aanchal Sharma</p>
+        <p class="text-xs text-slate-500 mt-1">Senior Full-Stack &amp; Backend Engineer • International Speaker • Author &amp; Mentor</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-slate-400">
+        <a href="https://www.linkedin.com/in/aanchal-sharma10/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+        <a href="https://linktr.ee/aanchalogy" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Linktree</a>
+        <a href="https://medium.com/@aanchal10" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Medium</a>
+        <a href="mailto:aanchaltsharma@gmail.com" class="hover:text-white transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== DETAIL MODAL (FULL UNCROPPED IMAGE) ==================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-2xl bg-elevated border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <button type="button" onclick="closeModal()" aria-label="Close modal" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-obsidian/90 border border-slate-700 text-white flex items-center justify-center hover:bg-white hover:text-obsidian transition-colors">
+        ✕
+      </button>
+      <div class="h-64 sm:h-80 bg-framebg p-3 flex items-center justify-center border-b border-slate-800 shrink-0">
+        <img id="modalImg" src="" data-img-base="" alt="" class="w-full h-full object-contain rounded-lg cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
+        <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+          <span id="modalFallbackTitle" class="font-display font-bold text-lg text-white"></span>
+          <span class="text-xs text-slate-400 mt-1">Load your local photos to preview this image</span>
+        </div>
+      </div>
+      <div class="p-6 overflow-y-auto">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span id="modalBadge" class="px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-[11px] font-semibold"></span>
+          <span id="modalMeta" class="text-xs text-slate-400"></span>
+        </div>
+        <h3 id="modalTitle" class="font-display text-xl sm:text-2xl font-bold text-white"></h3>
+        <p id="modalDesc" class="text-sm text-slate-300 mt-3 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX VIEWER (CLICK ANY PHOTO) ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-md p-4" role="dialog" aria-modal="true" onclick="closeLightbox()">
+    <button type="button" onclick="closeLightbox()" aria-label="Close lightbox" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-elevated border border-slate-700 text-white flex items-center justify-center hover:bg-white hover:text-obsidian transition-colors z-10">
+      ✕
+    </button>
+    <div class="max-w-5xl max-h-[88vh] flex flex-col items-center justify-center" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl border border-slate-800 bg-framebg" />
+      <p id="lightboxCaption" class="text-sm text-slate-300 mt-3 text-center font-medium"></p>
+    </div>
+  </div>
+
+  <!-- ==================== MULTI-FOLDER PHOTO PREVIEWER PILL ==================== -->
+  <div id="previewHelper" class="fixed bottom-4 right-4 z-40 bg-elevated/95 backdrop-blur-md border border-indigo-400/40 rounded-2xl px-4 py-3 shadow-2xl shadow-indigo-500/20 flex items-center gap-3">
+    <div class="min-w-0">
+      <p id="photoCounterBadge" class="text-xs font-bold text-amber-300">Photos loaded: 0/30</p>
+      <p class="text-[11px] text-slate-400">Auto-matches .jpg, .jpeg, .png, .webp &amp; duplicates</p>
+    </div>
+    <button type="button" onclick="triggerPhotoLoader()" class="px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-semibold transition-colors shrink-0">
+      Load My Photos
+    </button>
+    <button type="button" onclick="document.getElementById('previewHelper').remove()" aria-label="Dismiss" class="text-slate-400 hover:text-white text-xs p-1">
+      ✕
+    </button>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // Map storing loaded local ObjectURLs keyed by normalized base name
+    const loadedPhotosByBase = new Map();
+
+    // Ordered fallback extensions for live hosting (GitHub Pages, etc.)
+    const FALLBACK_EXTENSIONS = ['.jpeg', '.jpg', '.webp', '.png', '.JPEG', '.JPG', '.WEBP', '.PNG'];
+
+    // Alias mapping for common filename variations
+    const BASE_NAME_ALIASES = {
+      'mcw2': 'mwc2',
+      'mwc2': 'mwc2',
+      'mentor certificates-18': '1798204950974',
+      '1798204950974': '1798204950974',
+      'wow': '1593448794399',
+      '1593448794399': '1593448794399'
+    };
+
+    // Featured talks metadata for the detail modal
+    const FEATURED_TALKS = {
+      'ghc-2024': {
+        id: 'ghc-2024',
+        title: 'Crafting Winning Resumes & Professional Identity to Land Your Dream Job',
+        org: 'Grace Hopper Celebration (GHC) 2024',
+        meta: 'October 2024 • Philadelphia, USA',
+        badge: 'International Conference',
+        imgBase: 'ghc1',
+        desc: 'Selected as a speaker at the world’s largest gathering of women technologists in Philadelphia, representing JPMorgan Chase. Shared actionable frameworks on crafting high-impact engineering resumes, communicating technical ownership, and building an authentic professional brand.'
+      },
+      'future-skills-2025': {
+        id: 'future-skills-2025',
+        title: 'AI: Engineering Solutions for the Real World',
+        org: 'Future Skills Conclave 2025 • Rotaract Club TCET',
+        meta: 'February 2025 • Mumbai, India',
+        badge: 'Keynote & Panel',
+        imgBase: 'pixel5',
+        desc: 'Delivered the keynote on building practical, production-ready AI-powered products and joined the panel discussion on "The 21st Century Indian Professional", bridging academic foundations with industry engineering practices.'
+      },
+      'mwc-2023': {
+        id: 'mwc-2023',
+        title: 'Developing & Maintaining Scalable Applications',
+        org: 'Mumbai Women Coders @ Microsoft India',
+        meta: 'March 2023 • Microsoft India',
+        badge: 'Technical Talk',
+        imgBase: 'mwc2',
+        desc: 'Conducted in collaboration with Women Techmakers & Women Who Code at Microsoft Corporation India. Covered horizontal scaling, API design, containers, orchestration, full-stack observability, and load testing for high-throughput systems.'
+      }
+    };
+
+    // Past Talks & Workshops Archive (11 entries)
+    const ARCHIVE_TALKS = [
+      {
+        id: 'jpmc-ghc-panel',
+        title: 'JPMorgan Chase Networking Panel @ GHC 2024',
+        org: 'JPMorgan Chase & Co. • GHC',
+        meta: 'October 2024 • Philadelphia, USA',
+        category: 'conferences',
+        badge: 'Panelist',
+        imgBase: 'jpmc panel discussion - ghc',
+        desc: 'Spoke on the JPMorgan Chase engineering panel during Grace Hopper Celebration 2024, discussing career growth in fintech, building resilient global systems, and navigating international tech roles.'
+      },
+      {
+        id: 'pixel-conclave-2024',
+        title: 'PIXEL Tech Conclave 2024 — Industry Panel',
+        org: 'Shah & Anchor Kutchhi Engineering College',
+        meta: 'February 2024 • Mumbai, India',
+        category: 'conferences',
+        badge: 'Guest Panelist',
+        imgBase: 'pixeltech4',
+        desc: 'Invited as an industry speaker and panelist at the Computer Engineering Department’s PIXEL Tech Conclave, sharing real-world insights on backend architecture, emerging tech trends, and career readiness.'
+      },
+      {
+        id: 'jpmc-whitepaper',
+        title: 'Wonders of Intent-Based Logging: Business Intelligence + Proactive Monitoring',
+        org: 'JPMorgan Chase — Whitepapers & External Speaking Initiative',
+        meta: '2023 • Mumbai, India',
+        category: 'conferences',
+        badge: 'Technical Talk',
+        imgBase: 'speaker_jpmc',
+        desc: 'Presented on transforming raw application logs into actionable business intelligence and proactive observability using structured, intent-based logging and Splunk dashboards.'
+      },
+      {
+        id: 'dj-sanghvi-ai',
+        title: 'Artificial Intelligence & Computer Vision — 4-Day Hands-On Workshop',
+        org: 'DJ Sanghvi College of Engineering',
+        meta: 'Mumbai, India',
+        category: 'workshops',
+        badge: 'Hands-On Workshop',
+        imgBase: 'djsanghvi',
+        desc: 'Led an intensive 4-day practical workshop introducing engineering students to Artificial Intelligence, Computer Vision, and Haar Cascade classifiers with live coding sessions.'
+      },
+      {
+        id: 'lfhs-50th',
+        title: '7 Elements of Learning from My Life',
+        org: 'Little Flower High School — 50th Anniversary',
+        meta: 'January 2023 • Thane, India',
+        category: 'communities',
+        badge: 'Alumni Keynote',
+        imgBase: 'school2',
+        desc: 'Returned to my alma mater for its Golden Jubilee celebration to inspire students on curiosity, resilience, and pursuing careers in STEM and software engineering.'
+      },
+      {
+        id: 'jioconf-2',
+        title: 'Discovering the 7 Missing Elements: Productivity & Personal Growth',
+        org: 'JioConference 2.0',
+        meta: 'November 2020 • Virtual',
+        category: 'conferences',
+        badge: 'Lightning Talk',
+        imgBase: 'jioconf',
+        desc: 'Delivered a high-energy lightning talk at JioConference 2.0 sharing practical habits for engineering productivity, continuous learning, and sustainable personal growth.'
+      },
+      {
+        id: 'ada-lovelace',
+        title: 'Women in Technology — A Dire Need of the Hour',
+        org: 'IEEE VSIT • Ada Lovelace Day',
+        meta: 'October 2020 • Mumbai, India',
+        category: 'communities',
+        badge: 'Guest Speaker',
+        imgBase: 'adalovelace',
+        desc: 'Celebrated Ada Lovelace Day with IEEE VSIT, addressing the importance of diverse voices in software engineering and practical pathways for women entering tech.'
+      },
+      {
+        id: 'wids-hyderabad',
+        title: 'Scaling Better to Avoid Failing Later',
+        org: 'Jio TechTalk — Celebrating Women in Data Science',
+        meta: 'March 2020 • Hyderabad, India',
+        category: 'conferences',
+        badge: 'TechTalk Speaker',
+        imgBase: 'widscience',
+        desc: 'Shared lessons from building high-scale backend and data pipelines, focusing on architectural foresight, bottleneck detection, and designing systems that scale smoothly under load.'
+      },
+      {
+        id: 'wids-vesit',
+        title: 'Big Data Processing & Computing (#AI@SCALE)',
+        org: 'Women in Data Science (WiDS) Mumbai @ VESIT',
+        meta: 'February 2020 • Mumbai, India',
+        category: 'workshops',
+        badge: 'WiDS Ambassador',
+        imgBase: 'wids_vesit',
+        desc: 'Spoke as a Women in Data Science Ambassador at VESIT on real-world e-commerce traffic spikes, big data processing architectures, and why scalable computing underpins modern AI.'
+      },
+      {
+        id: 'when-authors-speak',
+        title: 'People Who Go Beyond — When Authors Speak',
+        org: 'Reliance Jio • Tech Learning Week',
+        meta: '2019 • Navi Mumbai, India',
+        category: 'communities',
+        badge: 'Fireside Chat',
+        imgBase: 'authors1',
+        desc: 'Featured in a fireside chat during Jio Tech Learning Week discussing how technical writing, authoring a Computer Engineering e-book, and software engineering reinforce each other.'
+      },
+      {
+        id: 'mwc-march-meetup',
+        title: 'MWC March Meetup — Scalable Applications & Tech Poetry',
+        org: 'Mumbai Women Coders • Microsoft India',
+        meta: 'March 2023 • Mumbai, India',
+        category: 'communities',
+        badge: 'Community Meetup',
+        imgBase: 'mwc',
+        desc: 'Official speaker session at the MWC March Meetup hosted at Microsoft Corporation India, combining backend scalability deep-dives with community networking.'
+      }
+    ];
+
+    /**
+     * Automatically hides the sandbox-only "Load My Photos" UI when images load naturally
+     * from the local/hosted images/ folder (e.g., on GitHub Pages).
+     */
+    function handleLiveSiteImageLoad(img) {
+      try {
+        if (img && img.src && !img.src.startsWith('blob:')) {
+          const helper = document.getElementById('previewHelper');
+          if (helper) helper.style.display = 'none';
+          document.querySelectorAll('.preview-only-btn').forEach((el) => {
+            el.style.display = 'none';
+          });
+        }
+      } catch (err) {
+        console.error('Error in handleLiveSiteImageLoad:', err);
+      }
+    }
+
+    /**
+     * Normalizes a filename for extension-agnostic & duplicate-suffix-agnostic matching:
+     * - Strips extension (.jpg, .jpeg, .png, .webp, etc.)
+     * - Lowercases and trims whitespace
+     * - Strips common duplicate suffixes like "_2", "_3", " (1)", " (2)"
+     * - Applies known aliases
+     */
+    function normalizeBaseName(filename) {
+      if (!filename) return '';
+      let base = String(filename).trim();
+      const lastDot = base.lastIndexOf('.');
+      if (lastDot > 0) {
+        base = base.slice(0, lastDot);
+      }
+      base = base.toLowerCase().trim();
+      base = base.replace(/\s*\(\d+\)$/, '').replace(/_\d+$/, '').trim();
+      return BASE_NAME_ALIASES[base] || base;
+    }
+
+    /**
+     * Opens the hidden multi-file picker so the user can load photos across folders in preview mode.
+     */
+    function triggerPhotoLoader() {
+      const input = document.getElementById('photoLoader');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    /**
+     * Cycles through common image extensions when hosted live; shows fallback placeholder if none exist.
+     */
+    function handleImageError(img) {
+      if (!img) return;
+      if (img.src && img.src.startsWith('blob:')) {
+        img.classList.add('is-missing');
+        return;
+      }
+
+      const rawBase = img.getAttribute('data-img-base');
+      if (!rawBase) {
+        img.classList.add('is-missing');
+        return;
+      }
+
+      const normalized = normalizeBaseName(rawBase);
+      if (loadedPhotosByBase.has(normalized)) {
+        img.classList.remove('is-missing');
+        img.src = loadedPhotosByBase.get(normalized);
+        return;
+      }
+
+      const nextIdx = parseInt(img.dataset.extIdx || '1', 10);
+      if (nextIdx < FALLBACK_EXTENSIONS.length) {
+        img.dataset.extIdx = String(nextIdx + 1);
+        img.src = `images/${rawBase}${FALLBACK_EXTENSIONS[nextIdx]}`;
+      } else {
+        img.classList.add('is-missing');
+      }
+    }
+
+    /**
+     * Applies any loaded ObjectURLs to all matching <img> tags on the page and updates the counter.
+     */
+    function syncLoadedPhotosToDom() {
+      const imgs = document.querySelectorAll('img[data-img-base]');
+      const uniqueBases = new Set();
+      const matchedBases = new Set();
+
+      imgs.forEach((img) => {
+        const rawBase = img.getAttribute('data-img-base');
+        if (!rawBase) return;
+        const normalized = normalizeBaseName(rawBase);
+        uniqueBases.add(normalized);
+
+        if (loadedPhotosByBase.has(normalized)) {
+          matchedBases.add(normalized);
+          const url = loadedPhotosByBase.get(normalized);
+          if (img.src !== url) {
+            img.classList.remove('is-missing');
+            img.src = url;
+          }
+        }
+      });
+
+      const total = uniqueBases.size || 30;
+      const loaded = matchedBases.size;
+      const badge = document.getElementById('photoCounterBadge');
+      const navText = document.getElementById('navPhotoBtnText');
+
+      if (badge) {
+        badge.textContent = `Photos loaded: ${loaded}/${total}`;
+      }
+      if (navText && loaded > 0) {
+        navText.textContent = `Photos (${loaded}/${total})`;
+      }
+    }
+
+    /**
+     * Renders the Past Talks & Workshops archive grid for the selected filter category.
+     */
+    function renderArchive(filterCategory = 'all') {
+      const grid = document.getElementById('archiveGrid');
+      if (!grid) return;
+
+      const items = filterCategory === 'all'
+        ? ARCHIVE_TALKS
+        : ARCHIVE_TALKS.filter((t) => t.category === filterCategory);
+
+      grid.innerHTML = items.map((talk) => {
+        const normalized = normalizeBaseName(talk.imgBase);
+        const imgSrc = loadedPhotosByBase.has(normalized)
+          ? loadedPhotosByBase.get(normalized)
+          : `images/${talk.imgBase}.jpeg`;
+
+        return `
+          <article onclick="openModal('${talk.id}')" class="cursor-pointer group exec-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-56 bg-framebg p-2 flex items-center justify-center border-b border-slate-800/80">
+              <img
+                src="${imgSrc}"
+                data-img-base="${talk.imgBase}"
+                alt="${talk.title}"
+                class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                onerror="handleImageError(this)"
+              />
+              <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
+                <span class="text-[11px] font-bold text-teal-400 uppercase tracking-wider">${talk.badge}</span>
+                <span class="font-display font-bold text-base text-white mt-1 line-clamp-2">${talk.org}</span>
+                <span class="mt-2 px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-slate-400">${talk.imgBase}</span>
+              </div>
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400 truncate">${talk.badge}</span>
+                <span class="text-[11px] text-slate-500 shrink-0">${talk.meta.split('•')[0].trim()}</span>
+              </div>
+              <h4 class="font-display text-base font-bold text-white group-hover:text-teal-300 transition-colors leading-snug">
+                ${talk.title}
+              </h4>
+              <p class="text-xs text-slate-400 mt-1.5 font-medium">${talk.org}</p>
+              <p class="text-xs text-slate-300 mt-2.5 leading-relaxed line-clamp-2 flex-grow">${talk.desc}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      syncLoadedPhotosToDom();
+    }
+
+    /**
+     * Opens the talk detail modal with the full uncropped image and story.
+     */
+    function openModal(talkId) {
+      const talk = FEATURED_TALKS[talkId] || ARCHIVE_TALKS.find((t) => t.id === talkId);
+      const modal = document.getElementById('detailModal');
+      if (!talk || !modal) return;
+
+      const modalImg = document.getElementById('modalImg');
+      const modalFallbackTitle = document.getElementById('modalFallbackTitle');
+      const modalBadge = document.getElementById('modalBadge');
+      const modalMeta = document.getElementById('modalMeta');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+
+      if (modalImg) {
+        modalImg.classList.remove('is-missing');
+        modalImg.dataset.extIdx = '1';
+        modalImg.setAttribute('data-img-base', talk.imgBase);
+        modalImg.alt = talk.title;
+
+        const normalized = normalizeBaseName(talk.imgBase);
+        modalImg.src = loadedPhotosByBase.has(normalized)
+          ? loadedPhotosByBase.get(normalized)
+          : `images/${talk.imgBase}.jpeg`;
+      }
+
+      if (modalFallbackTitle) modalFallbackTitle.textContent = talk.org;
+      if (modalBadge) modalBadge.textContent = talk.badge;
+      if (modalMeta) modalMeta.textContent = `${talk.org} • ${talk.meta}`;
+      if (modalTitle) modalTitle.textContent = talk.title;
+      if (modalDesc) modalDesc.textContent = talk.desc;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /**
+     * Closes the talk detail modal.
+     */
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * Opens a full-screen uncropped lightbox for any clicked image.
+     */
+    function openLightbox(imgEl) {
+      if (!imgEl || imgEl.classList.contains('is-missing') || !imgEl.src) return;
+      const lightbox = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      if (!lightbox || !lightboxImg) return;
+
+      lightboxImg.src = imgEl.src;
+      lightboxImg.alt = imgEl.alt || 'Full-size photo';
+      if (lightboxCaption) {
+        lightboxCaption.textContent = imgEl.alt || '';
+      }
+
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /**
+     * Closes the full-screen lightbox viewer.
+     */
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightboxModal');
+      if (!lightbox) return;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      const detailModal = document.getElementById('detailModal');
+      if (!detailModal || detailModal.classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    /**
+     * Switches between the 1:1 Mentorship tab and Invite to Speak form tab.
+     */
+    function switchBookingTab(tab) {
+      const tabMentorship = document.getElementById('tabMentorship');
+      const tabSpeaking = document.getElementById('tabSpeaking');
+      const panelMentorship = document.getElementById('panelMentorship');
+      const speakingForm = document.getElementById('speakingForm');
+
+      if (!tabMentorship || !tabSpeaking || !panelMentorship || !speakingForm) return;
+
+      if (tab === 'speaking') {
+        tabSpeaking.classList.add('bg-indigo-500', 'text-white');
+        tabSpeaking.classList.remove('text-slate-400');
+        tabMentorship.classList.remove('bg-indigo-500', 'text-white');
+        tabMentorship.classList.add('text-slate-400');
+        panelMentorship.classList.add('hidden');
+        speakingForm.classList.remove('hidden');
+      } else {
+        tabMentorship.classList.add('bg-indigo-500', 'text-white');
+        tabMentorship.classList.remove('text-slate-400');
+        tabSpeaking.classList.remove('bg-indigo-500', 'text-white');
+        tabSpeaking.classList.add('text-slate-400');
+        speakingForm.classList.add('hidden');
+        panelMentorship.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Copies a formatted speaking inquiry brief to the clipboard using execCommand fallback.
+     */
+    function copySpeakingBrief() {
+      const name = (document.getElementById('orgName')?.value || '').trim();
+      const org = (document.getElementById('eventOrg')?.value || '').trim();
+      const date = (document.getElementById('eventDate')?.value || '').trim();
+      const topic = (document.getElementById('eventTopic')?.value || '').trim();
+      const msg = (document.getElementById('eventMessage')?.value || '').trim();
+
+      const text = [
+        'Speaking Invitation for Aanchal Sharma',
+        `Organizer: ${name || 'TBD'}`,
+        `Organization / Event: ${org || 'TBD'}`,
+        `Date: ${date || 'TBD'}`,
+        `Topic / Format: ${topic || 'TBD'}`,
+        `Details: ${msg || 'N/A'}`
+      ].join('\n');
+
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+
+        const feedback = document.getElementById('copyFeedback');
+        if (feedback) {
+          feedback.classList.remove('hidden');
+          setTimeout(() => feedback.classList.add('hidden'), 3000);
+        }
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+    }
+
+    // Initialize listeners and dynamic content once DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Render initial Past Talks archive
+      renderArchive('all');
+
+      // 2. Wire up multi-folder photo loader input
+      const photoLoader = document.getElementById('photoLoader');
+      if (photoLoader) {
+        photoLoader.addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []);
+          files.forEach((file) => {
+            const normalized = normalizeBaseName(file.name);
+            if (!normalized) return;
+            if (loadedPhotosByBase.has(normalized)) {
+              URL.revokeObjectURL(loadedPhotosByBase.get(normalized));
+            }
+            const url = URL.createObjectURL(file);
+            loadedPhotosByBase.set(normalized, url);
+          });
+          syncLoadedPhotosToDom();
+        });
+      }
+
+      // 3. Wire up archive filter buttons
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('bg-indigo-500', 'text-white');
+            b.classList.add('bg-white/5', 'text-slate-300');
+          });
+          btn.classList.add('bg-indigo-500', 'text-white');
+          btn.classList.remove('bg-white/5', 'text-slate-300');
+          renderArchive(btn.dataset.filter || 'all');
+        });
+      });
+
+      // 4. Wire up mobile menu toggle
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          if (iconOpen) iconOpen.classList.toggle('hidden', !isHidden);
+          if (iconClose) iconClose.classList.toggle('hidden', isHidden);
+        });
+
+        document.querySelectorAll('.mobile-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            if (iconOpen) iconOpen.classList.remove('hidden');
+            if (iconClose) iconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // 5. Close detail modal on backdrop click
+      const detailModal = document.getElementById('detailModal');
+      if (detailModal) {
+        detailModal.addEventListener('click', (e) => {
+          if (e.target === detailModal) closeModal();
+        });
+      }
+
+      // 6. Close modals on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeModal();
+        }
+      });
+
+      // 7. Wire up Speaking Invitation form submission (opens pre-filled mailto draft)
+      const speakingForm = document.getElementById('speakingForm');
+      if (speakingForm) {
+        speakingForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = (document.getElementById('orgName')?.value || '').trim();
+          const org = (document.getElementById('eventOrg')?.value || '').trim();
+          const date = (document.getElementById('eventDate')?.value || '').trim();
+          const topic = (document.getElementById('eventTopic')?.value || '').trim();
+          const msg = (document.getElementById('eventMessage')?.value || '').trim();
+
+          const subject = encodeURIComponent(`Speaking Invitation: ${org || 'Event Inquiry'}`);
+          const body = encodeURIComponent(
+            `Hi Aanchal,\n\nI would love to invite you to speak at our upcoming event.\n\n` +
+            `Organizer: ${name}\n` +
+            `Organization / Event: ${org}\n` +
+            `Event Date: ${date || 'TBD'}\n` +
+            `Topic / Format: ${topic || 'TBD'}\n\n` +
+            `Details:\n${msg || 'Looking forward to connecting!'}\n`
+          );
+
+          window.location.href = `mailto:aanchaltsharma@gmail.com?subject=${subject}&body=${body}`;
+        });
+      }
+    });
+  </script>
+</body>
+</html>
