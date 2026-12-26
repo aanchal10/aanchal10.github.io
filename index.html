@@ -91,7 +91,7 @@
 </head>
 <body class="font-sans bg-obsidian text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
 
-  <!-- Hidden Multi-Folder Photo Loader Input -->
+  <!-- Hidden Multi-Folder Photo Loader Input (only used in local sandbox preview) -->
   <input type="file" id="photoLoader" multiple accept="image/*" class="hidden" />
 
   <!-- ==================== 1. STICKY TOP NAVIGATION ==================== -->
@@ -112,8 +112,8 @@
           <a href="#writing" class="hover:text-white transition-colors">Writing</a>
           <a href="#mentorship" class="hover:text-white transition-colors">Mentorship</a>
 
-          <!-- Load Photos Preview Button (auto-hides on live site) -->
-          <button type="button" onclick="triggerPhotoLoader()" class="preview-only-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 border border-slate-700 text-xs font-semibold text-amber-300 hover:bg-white/10 hover:border-amber-400/50 transition-colors">
+          <!-- Load Photos Preview Button (hidden automatically on live site) -->
+          <button type="button" onclick="triggerPhotoLoader()" class="preview-only-btn hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 border border-slate-700 text-xs font-semibold text-amber-300 hover:bg-white/10 hover:border-amber-400/50 transition-colors">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
             <span id="navPhotoBtnText">Load My Photos</span>
           </button>
@@ -139,7 +139,7 @@
       <a href="#community" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/5 hover:text-white">Community</a>
       <a href="#writing" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/5 hover:text-white">Writing</a>
       <a href="#mentorship" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-white/5 hover:text-white">Mentorship</a>
-      <button type="button" onclick="triggerPhotoLoader()" class="preview-only-btn w-full text-left px-3 py-2.5 rounded-xl text-base font-semibold text-amber-300 hover:bg-white/5">
+      <button type="button" onclick="triggerPhotoLoader()" class="preview-only-btn hidden w-full text-left px-3 py-2.5 rounded-xl text-base font-semibold text-amber-300 hover:bg-white/5">
         Load My Photos (Preview)
       </button>
       <div class="pt-2">
@@ -200,7 +200,7 @@
               <div class="photo-placeholder w-full h-full flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950/80 to-slate-950 rounded-xl p-6 text-center">
                 <p class="font-display font-bold text-xl text-white">Aanchal Sharma</p>
                 <p class="text-xs text-slate-400 mt-1">Keynote Speaker Portrait</p>
-                <span class="mt-3 px-3 py-1 rounded-full bg-white/5 border border-slate-700 text-[11px] font-mono text-amber-300">futureskillsconclave (any format)</span>
+                <span class="mt-3 px-3 py-1 rounded-full bg-white/5 border border-slate-700 text-[11px] font-mono text-amber-300">images/futureskillsconclave</span>
               </div>
 
               <!-- Subtle Floating Credential Pill -->
@@ -916,7 +916,7 @@
         <img id="modalImg" src="" data-img-base="" alt="" class="w-full h-full object-contain rounded-lg cursor-zoom-in" onclick="openLightbox(this)" onerror="handleImageError(this)" />
         <div class="photo-placeholder w-full h-full flex-col items-center justify-center text-center p-4">
           <span id="modalFallbackTitle" class="font-display font-bold text-lg text-white"></span>
-          <span class="text-xs text-slate-400 mt-1">Load your local photos to preview this image</span>
+          <span class="text-xs text-slate-400 mt-1">Image preview unavailable</span>
         </div>
       </div>
       <div class="p-6 overflow-y-auto">
@@ -941,8 +941,8 @@
     </div>
   </div>
 
-  <!-- ==================== MULTI-FOLDER PHOTO PREVIEWER PILL ==================== -->
-  <div id="previewHelper" class="fixed bottom-4 right-4 z-40 bg-elevated/95 backdrop-blur-md border border-indigo-400/40 rounded-2xl px-4 py-3 shadow-2xl shadow-indigo-500/20 flex items-center gap-3">
+  <!-- ==================== MULTI-FOLDER PHOTO PREVIEWER PILL (SANDBOX ONLY) ==================== -->
+  <div id="previewHelper" class="hidden fixed bottom-4 right-4 z-40 bg-elevated/95 backdrop-blur-md border border-indigo-400/40 rounded-2xl px-4 py-3 shadow-2xl shadow-indigo-500/20 items-center gap-3">
     <div class="min-w-0">
       <p id="photoCounterBadge" class="text-xs font-bold text-amber-300">Photos loaded: 0/30</p>
       <p class="text-[11px] text-slate-400">Auto-matches .jpg, .jpeg, .png, .webp &amp; duplicates</p>
@@ -957,10 +957,18 @@
 
   <!-- ==================== SCRIPTS ==================== -->
   <script>
+    // Detect whether we are in an inline sandbox preview vs. a live hosted site (like GitHub Pages)
+    const IS_SANDBOX_PREVIEW =
+      window.location.protocol === 'about:' ||
+      window.location.protocol === 'blob:' ||
+      window.location.hostname.includes('googleusercontent') ||
+      window.location.hostname.includes('webcontainer');
+
     // Map storing loaded local ObjectURLs keyed by normalized base name
     const loadedPhotosByBase = new Map();
 
-    // Ordered fallback extensions for live hosting (GitHub Pages, etc.)
+    // Folders & extensions to try automatically on live hosting (handles images/, Images/, and root ./)
+    const FALLBACK_FOLDERS = ['images/', 'Images/', ''];
     const FALLBACK_EXTENSIONS = ['.jpeg', '.jpg', '.webp', '.png', '.JPEG', '.JPG', '.WEBP', '.PNG'];
 
     // Alias mapping for common filename variations
@@ -1119,8 +1127,7 @@
     ];
 
     /**
-     * Automatically hides the sandbox-only "Load My Photos" UI when images load naturally
-     * from the local/hosted images/ folder (e.g., on GitHub Pages).
+     * Hides preview-only UI once any live image loads from the server.
      */
     function handleLiveSiteImageLoad(img) {
       try {
@@ -1137,11 +1144,7 @@
     }
 
     /**
-     * Normalizes a filename for extension-agnostic & duplicate-suffix-agnostic matching:
-     * - Strips extension (.jpg, .jpeg, .png, .webp, etc.)
-     * - Lowercases and trims whitespace
-     * - Strips common duplicate suffixes like "_2", "_3", " (1)", " (2)"
-     * - Applies known aliases
+     * Normalizes a filename for extension-agnostic & duplicate-suffix-agnostic matching.
      */
     function normalizeBaseName(filename) {
       if (!filename) return '';
@@ -1156,7 +1159,7 @@
     }
 
     /**
-     * Opens the hidden multi-file picker so the user can load photos across folders in preview mode.
+     * Opens the hidden multi-file picker in sandbox preview mode.
      */
     function triggerPhotoLoader() {
       const input = document.getElementById('photoLoader');
@@ -1167,7 +1170,8 @@
     }
 
     /**
-     * Cycles through common image extensions when hosted live; shows fallback placeholder if none exist.
+     * Cycles through folder paths (images/, Images/, root) and extensions (.jpeg, .jpg, .webp, .png)
+     * when hosted live on GitHub Pages; shows fallback placeholder only after all combinations fail.
      */
     function handleImageError(img) {
       if (!img) return;
@@ -1189,10 +1193,19 @@
         return;
       }
 
-      const nextIdx = parseInt(img.dataset.extIdx || '1', 10);
-      if (nextIdx < FALLBACK_EXTENSIONS.length) {
-        img.dataset.extIdx = String(nextIdx + 1);
-        img.src = `images/${rawBase}${FALLBACK_EXTENSIONS[nextIdx]}`;
+      // Build candidate paths once per image
+      const candidates = [];
+      FALLBACK_FOLDERS.forEach((folder) => {
+        FALLBACK_EXTENSIONS.forEach((ext) => {
+          candidates.push(`${folder}${rawBase}${ext}`);
+        });
+      });
+
+      // Start at index 1 because index 0 (images/<rawBase>.jpeg) was already tried
+      const nextIdx = parseInt(img.dataset.attemptIdx || '1', 10);
+      if (nextIdx < candidates.length) {
+        img.dataset.attemptIdx = String(nextIdx + 1);
+        img.src = candidates[nextIdx];
       } else {
         img.classList.add('is-missing');
       }
@@ -1303,7 +1316,7 @@
 
       if (modalImg) {
         modalImg.classList.remove('is-missing');
-        modalImg.dataset.extIdx = '1';
+        modalImg.dataset.attemptIdx = '1';
         modalImg.setAttribute('data-img-base', talk.imgBase);
         modalImg.alt = talk.title;
 
@@ -1440,6 +1453,18 @@
 
     // Initialize listeners and dynamic content once DOM is ready
     document.addEventListener('DOMContentLoaded', () => {
+      // 0. Only show the sandbox photo-previewer helper inside inline preview sandboxes (never on github.io)
+      if (IS_SANDBOX_PREVIEW) {
+        const helper = document.getElementById('previewHelper');
+        if (helper) {
+          helper.classList.remove('hidden');
+          helper.classList.add('flex');
+        }
+        document.querySelectorAll('.preview-only-btn').forEach((el) => {
+          el.classList.remove('hidden');
+        });
+      }
+
       // 1. Render initial Past Talks archive
       renderArchive('all');
 
